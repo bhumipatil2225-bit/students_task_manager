@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Students</h2>
+
+<table
+    id="student_table"
+    class="table table-bordered table-stripedmt-4"
+>
+
+    <thead class="table-dark">
+
+        
+        <tr>
+            <th>Id</th>
+            <th>First_name</th>
+            <th>Last_name</th>
+            <th>Gender</th>
+            <th>Mobile_number</th>
+            <th>Email</th>
+            <th>Course_name</th>
+           <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for students in student %}
+            <tr>
+                <td>{{ students.student_id }}</td>
+                <td>{{ students.First_name }}</td>
+                <td>{{ students.Last_name }}</td>
+                <td>{{ students.Gender }}</td>
+                <td>{{ students.Mobile_number }}</td>
+                <td>{{ students.Email }}</td>
+                <td>{{ students.Course_name }}</td>
+                <td>
+                    <!-- Edit Button -->
+                     <a 
+                       href="/edit_student/{{ students.student_id }}" 
+                       class="btn btn-sm btn-success"
+                    >
+                        Edit
+                    </a>
+                    <!-- Delete Button -->
+                    <a href="/delete_student/{{ students.student_id }}" 
+                    class="btn btn-sm btn-danger"
+                    onclick="return confirm('Are you sure you want to delete this student?');"
+                    >
+                    Delete
+                </a>
+                </td>
+            </tr>
+                 {% endfor %}
+    </tbody>
+</table>
+
+{%endblock%} 
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+
+    $('#student_table').DataTables();
+
+});
+</script>
+{%endblock%}
